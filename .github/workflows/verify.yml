@@ -22,7 +22,8 @@ jobs:
           diff -u counts.txt results/counts.txt
           python3 -B -O ci/identities.py | tee results/identities.txt
           python3 -B -O ci/negative.py | tee results/negative.txt
-          { echo '### Finite arithmetic'; echo '~~~text'; cat results/counts.txt results/identities.txt results/negative.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 -B ci/full.py | tee results/all-masks.txt
+          { echo '### Finite arithmetic'; echo '~~~text'; cat results/counts.txt results/identities.txt results/negative.txt results/all-masks.txt; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: arithmetic

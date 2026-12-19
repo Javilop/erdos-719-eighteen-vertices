@@ -23,6 +23,12 @@ python3 -B -O ci/negative.py
 - The [negative controls](ci/negative.py) check all seven certificates unchanged and reject 71 deliberately corrupted inputs.
 - The [workflow](.github/workflows/verify.yml) checks the file digests, runs the three programs and archives their output. These are arithmetic checks supporting the written proof.
 
+## Cross-check on six points
+
+Run `python3 -B ci/full.py` with a C++20 compiler to repeat the independent check of the six-point minima for the 16-, 17- and 18-active certificates. The [driver](ci/full.py) reads the published integer coefficients, bounds the absolute sums for signed 64-bit arithmetic and compiles the [enumerator](ci/six_full.cpp). It also checks that the program rejects a truncated input table.
+
+The enumerator visits all 1,048,576 labelled six-point hypergraphs directly. Each bit marks a missing triple in lexicographic order, starting at the least significant bit. The output gives each minimum and a mask attaining it. This checks the six-point part of the certificate. The Python checker above verifies the full incidence calculation.
+
 ## Scope and dependencies
 
 Section 3 counts, for each tetrahedron and each outside point, how many of the four faces extend to a tetrahedron at that point. Three extensions force a fourth. Choosing a pair of outside points produces a count visible on a six-set. Comparing this count with the face degrees relates the six-set scores to the packing bound.
